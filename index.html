@@ -1,0 +1,354 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); color: var(--color-text-primary); }
+
+  .hero {
+    background: #1a568b;
+    color: #fff;
+    padding: 56px 40px 48px;
+    text-align: center;
+  }
+  .avatar {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: #ffffff30;
+    border: 3px solid #ffffff80;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 500; color: #fff;
+    margin: 0 auto 20px;
+  }
+  .hero h1 { font-size: 26px; font-weight: 500; letter-spacing: 1px; margin-bottom: 6px; }
+  .hero .title { font-size: 14px; opacity: 0.82; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .hero-contacts { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .hero-contacts a {
+    color: #fff; font-size: 13px; opacity: 0.9; text-decoration: none;
+    border: 0.5px solid #ffffff50; border-radius: 20px; padding: 5px 14px;
+    transition: background 0.2s;
+  }
+  .hero-contacts a:hover { background: #ffffff20; }
+
+  .nav {
+    display: flex; gap: 0; border-bottom: 0.5px solid var(--color-border-tertiary);
+    background: var(--color-background-primary);
+    position: sticky; top: 0; z-index: 10;
+    overflow-x: auto;
+  }
+  .nav button {
+    flex: 1; min-width: 90px; padding: 13px 10px; font-size: 13px;
+    background: none; border: none; border-bottom: 2px solid transparent;
+    color: var(--color-text-secondary); cursor: pointer; font-family: var(--font-sans);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav button.active { color: #1a568b; border-bottom: 2px solid #1a568b; font-weight: 500; }
+  .nav button:hover:not(.active) { color: var(--color-text-primary); }
+
+  .section { display: none; padding: 32px 32px 40px; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: #1a568b;
+    margin-bottom: 20px; padding-bottom: 8px;
+    border-bottom: 2px solid #1a568b22;
+  }
+
+  .summary-bullets { display: flex; flex-direction: column; gap: 10px; }
+  .summary-bullets li {
+    font-size: 14px; line-height: 1.7; list-style: none;
+    padding-left: 18px; position: relative; color: var(--color-text-primary);
+  }
+  .summary-bullets li::before {
+    content: ''; position: absolute; left: 0; top: 9px;
+    width: 7px; height: 7px; border-radius: 50%; background: #1a568b;
+  }
+
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px;
+  }
+  .skill-tag {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 13px; color: var(--color-text-primary);
+    border-left: 3px solid #1a568b;
+  }
+
+  .exp-card {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 12px; padding: 20px 22px; margin-bottom: 16px;
+    background: var(--color-background-primary);
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; flex-wrap: wrap; gap: 6px; }
+  .exp-company { font-size: 15px; font-weight: 500; color: #1a568b; }
+  .exp-date { font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-secondary); padding: 3px 10px; border-radius: 20px; }
+  .exp-role { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 14px; }
+  .exp-bullets { display: flex; flex-direction: column; gap: 7px; }
+  .exp-bullets li {
+    font-size: 13px; line-height: 1.6; list-style: none;
+    padding-left: 16px; position: relative; color: var(--color-text-primary);
+  }
+  .exp-bullets li::before {
+    content: ''; position: absolute; left: 0; top: 7px;
+    width: 6px; height: 6px; border-radius: 50%; background: #1a568b44;
+    border: 1.5px solid #1a568b;
+  }
+  .exp-bullets li strong { color: #1a568b; font-weight: 500; }
+
+  .cert-card {
+    display: flex; align-items: center; gap: 14px;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 10px;
+    background: var(--color-background-primary);
+  }
+  .cert-icon {
+    width: 38px; height: 38px; border-radius: 8px; background: #1a568b14;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .cert-icon svg { width: 18px; height: 18px; }
+  .cert-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .cert-org { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+
+  .edu-card {
+    border-left: 3px solid #1a568b;
+    padding: 14px 18px; margin-bottom: 14px;
+    background: var(--color-background-secondary);
+    border-radius: 0 10px 10px 0;
+  }
+  .edu-degree { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .edu-uni { font-size: 13px; color: var(--color-text-secondary); margin-top: 3px; }
+  .edu-year { font-size: 12px; color: #1a568b; margin-top: 4px; }
+
+  .achieve-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .achieve-item:last-child { border-bottom: none; }
+  .achieve-dot {
+    width: 28px; height: 28px; border-radius: 50%; background: #1a568b14;
+    border: 1.5px solid #1a568b44; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .achieve-dot svg { width: 13px; height: 13px; }
+  .achieve-text { font-size: 13px; line-height: 1.6; color: var(--color-text-primary); }
+</style>
+
+<div class="hero">
+  <div class="avatar">SS</div>
+  <h1>SARULATHA. S</h1>
+  <div class="title">HR Generalist &nbsp;·&nbsp; Tamil Nādu, India</div>
+  <div class="hero-contacts">
+    <a href="mailto:sarulathasd@gmail.com">✉ sarulathasd@gmail.com</a>
+    <a href="#">📍 Tamil Nādu, India</a>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="active" onclick="show('summary',this)">Summary</button>
+  <button onclick="show('skills',this)">Skills</button>
+  <button onclick="show('experience',this)">Experience</button>
+  <button onclick="show('certifications',this)">Certifications</button>
+  <button onclick="show('education',this)">Education</button>
+  <button onclick="show('achievements',this)">Achievements</button>
+</nav>
+
+<div id="summary" class="section active">
+  <div class="section-title">Professional Summary</div>
+  <ul class="summary-bullets">
+    <li>Results-driven <strong>HR Generalist</strong> with expertise in <strong>full-cycle talent acquisition</strong>, HRBP operations, and employee lifecycle management</li>
+    <li>Proven ability to implement <strong>people analytics</strong> and data-driven HR strategies covering attrition modeling, competency mapping, and PMS/KRA frameworks</li>
+    <li>Skilled in <strong>HR digital transformation</strong>, employer branding, and cultivating high-engagement cultures through DEI-aligned programming</li>
+    <li>Experienced <strong>strategic HR partner</strong> with cross-functional collaboration and C-suite stakeholder management exposure including EA to CEO</li>
+    <li>Certified in <strong>POSH Act</strong>, AI in HR, and Human Resource Management with strong compliance and governance orientation</li>
+  </ul>
+</div>
+
+<div id="skills" class="section">
+  <div class="section-title">Core Competencies</div>
+  <div class="skills-grid">
+    <div class="skill-tag">Full-Cycle Talent Acquisition</div>
+    <div class="skill-tag">HR Business Partnering (HRBP)</div>
+    <div class="skill-tag">Onboarding & Offboarding</div>
+    <div class="skill-tag">Performance Management (PMS/KRA)</div>
+    <div class="skill-tag">People Analytics & Attrition</div>
+    <div class="skill-tag">Employee Engagement & DEI</div>
+    <div class="skill-tag">HRIS & MIS Reporting</div>
+    <div class="skill-tag">Learning & Development (L&D)</div>
+    <div class="skill-tag">Competency-Based Interviewing</div>
+    <div class="skill-tag">Workforce Planning & Headcount</div>
+    <div class="skill-tag">Employee Relations (ER)</div>
+    <div class="skill-tag">POSH & Statutory Compliance</div>
+    <div class="skill-tag">Employer Branding (EVP)</div>
+    <div class="skill-tag">Talent Pipeline Management</div>
+    <div class="skill-tag">HR Audit & SOP Management</div>
+    <div class="skill-tag">Exit Management & Retention</div>
+    <div class="skill-tag">Rewards & Recognition (R&R)</div>
+    <div class="skill-tag">Kaizen & TQM Initiatives</div>
+  </div>
+</div>
+
+<div id="experience" class="section">
+  <div class="section-title">Professional Experience</div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div class="exp-company">Vijay Dairy and Farm Products</div>
+      <div class="exp-date">May 2025 – Present</div>
+    </div>
+    <div class="exp-role">Human Resource Generalist · Tamil Nādu, India</div>
+    <ul class="exp-bullets">
+      <li><strong>Talent Acquisition:</strong> End-to-end recruitment lifecycle across LinkedIn, Indeed, campus drives & job fairs to meet headcount targets</li>
+      <li><strong>Employer Branding:</strong> Crafted EVP content and recruitment marketing assets to attract passive and active candidates</li>
+      <li><strong>Onboarding & Induction:</strong> Structured new hire onboarding, ESI registrations, and cultural assimilation programs for Day-1 readiness</li>
+      <li><strong>People Analytics:</strong> Analyzed voluntary & involuntary attrition trends; generated retention risk dashboards for leadership review</li>
+      <li><strong>Performance Management:</strong> Tracked PMS/KRA metrics and goal alignment scores; supported continuous feedback cycles</li>
+      <li><strong>Employee Engagement:</strong> Executed Annual Engagement Calendar — welfare drives, festive events, and Super 12 recognition programs</li>
+      <li><strong>TQM & Kaizen:</strong> Championed Total Quality Management initiatives; documented Kaizen improvements</li>
+      <li><strong>HR Compliance:</strong> Maintained JDs, SOPs, and HR policy documentation; 100% audit readiness via monthly 7S audits</li>
+      <li><strong>Executive Partnership:</strong> Appointed EA to CEO — managed confidential HR files, internal comms strategy, and C-suite event coordination</li>
+      <li><strong>Training & Development:</strong> Drove TNA, scheduled L&D interventions, and managed internship programs</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div class="exp-company">ITC ICML – Manufacturing Unit</div>
+      <div class="exp-date">June 2023</div>
+    </div>
+    <div class="exp-role">HR Intern</div>
+    <ul class="exp-bullets">
+      <li>Managed contract workforce tracking via Service Provider Person Tracking for third-party vendor compliance</li>
+      <li>Maintained NAPS Work Diary; calculated monthly OOKAM productivity points for statutory labor compliance</li>
+      <li>Developed internal publication on Stress Management, Psychological Safety, and Employee Well-being</li>
+      <li>Designed monthly Rewards & Recognition (R&R) posters to drive employee motivation and morale</li>
+    </ul>
+  </div>
+</div>
+
+<div id="certifications" class="section">
+  <div class="section-title">Certifications</div>
+
+  <div class="cert-card">
+    <div class="cert-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a568b" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg>
+    </div>
+    <div>
+      <div class="cert-name">Human Resource Management</div>
+      <div class="cert-org">SWAYAM / NPTEL</div>
+    </div>
+  </div>
+
+  <div class="cert-card">
+    <div class="cert-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a568b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+    </div>
+    <div>
+      <div class="cert-name">Artificial Intelligence in HR</div>
+      <div class="cert-org">Keka HR Academy</div>
+    </div>
+  </div>
+
+  <div class="cert-card">
+    <div class="cert-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a568b" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div>
+      <div class="cert-name">Prevention of Sexual Harassment (POSH) Act</div>
+      <div class="cert-org">Keka HR Academy</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <div class="section-title">Competition Awards</div>
+    <div class="cert-card">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a568b" stroke-width="2"><path d="M8 21h8M12 17v4M17 3H7l-2 7h14l-2-7z"/><path d="M5 10c0 3.9 3.1 7 7 7s7-3.1 7-7"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Multiple Awards — Management Events</div>
+        <div class="cert-org">Corporate Walk · HR Quiz · HR Games · Paper Presentation · On-Board (Extempore)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="education" class="section">
+  <div class="section-title">Education</div>
+
+  <div class="edu-card">
+    <div class="edu-degree">MBA — Human Resources & Finance</div>
+    <div class="edu-uni">Bharathidasan University</div>
+    <div class="edu-year">2022 – 2024</div>
+  </div>
+
+  <div class="edu-card">
+    <div class="edu-degree">B.A.Ed. — English</div>
+    <div class="edu-uni">Sastra Deemed to be University</div>
+    <div class="edu-year">2018 – 2022</div>
+  </div>
+
+  <div style="margin-top: 24px;">
+    <div class="section-title">Projects & Research</div>
+    <div class="exp-card">
+      <div class="exp-company" style="font-size:14px;">Quality of Work-Life Balance in Manufacturing</div>
+      <div class="exp-role">Management Research Project</div>
+      <ul class="exp-bullets">
+        <li>Researched employee well-being, work-life integration, and job satisfaction drivers in a manufacturing environment</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-company" style="font-size:14px;">EdTech Mobile Learning Application</div>
+      <div class="exp-role">Education Project</div>
+      <ul class="exp-bullets">
+        <li>Co-developed a mobile-first learning platform to improve instructional design and teaching outcomes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="achievements" class="section">
+  <div class="section-title">Achievements & Leadership</div>
+
+  <div class="achieve-item">
+    <div class="achieve-dot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a568b" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <div class="achieve-text">Elected <strong>Secretary</strong>, Humanic Club (HR Society) — Bharathidasan School of Management; led student HR community initiatives and events</div>
+  </div>
+
+  <div class="achieve-item">
+    <div class="achieve-dot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a568b" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    </div>
+    <div class="achieve-text"><strong>Event Coordinator</strong> — Vyugam Intercollegiate Management Fest; managed cross-functional event logistics and team coordination</div>
+  </div>
+
+  <div class="achieve-item">
+    <div class="achieve-dot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a568b" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <div class="achieve-text">Facilitated <strong>Management Simulations & HR Games</strong> at Kenzo Intracollegiate Cultural & Management Event</div>
+  </div>
+
+  <div class="achieve-item">
+    <div class="achieve-dot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a568b" stroke-width="2"><path d="M8 21h8M12 17v4M17 3H7l-2 7h14l-2-7z"/><path d="M5 10c0 3.9 3.1 7 7 7s7-3.1 7-7"/></svg>
+    </div>
+    <div class="achieve-text">Won multiple awards in <strong>HR Competitions</strong>: Corporate Walk, HR Quiz, HR Games, Paper Presentation & On-Board (Extempore Speech)</div>
+  </div>
+
+  <div class="achieve-item">
+    <div class="achieve-dot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a568b" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+    </div>
+    <div class="achieve-text">Choreographed and performed a full-stage <strong>dance production</strong>; awarded <strong>2nd Prize</strong> at university level</div>
+  </div>
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
